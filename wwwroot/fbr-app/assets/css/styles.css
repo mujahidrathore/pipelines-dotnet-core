@@ -1,0 +1,55 @@
+/* FBR e-Invoicing App Styles */
+:root {
+  --brand: #0d6efd;
+  --brand-600: #0b5ed7;
+  --muted: #6c757d;
+  --bg-1: #eef2f7;
+  --bg-2: #f9fbff;
+}
+
+html, body { height: 100%; }
+
+body {
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  color: #212529;
+}
+
+.main-wrap { min-height: 100vh; display: flex; align-items: center; }
+
+.card.shadow-soft { box-shadow: 0 0.5rem 1rem rgba(0,0,0,.08); border: 1px solid rgba(0,0,0,0.06); }
+
+.brand-logo { height: 40px; }
+
+.app-header { background: #ffffff; border-bottom: 1px solid rgba(0,0,0,0.08); }
+.app-header .btn-logout { white-space: nowrap; }
+
+.form-section-title { font-weight: 600; color: #0d6efd; margin-top: 0.5rem; margin-bottom: 1rem; }
+
+.table thead th { background: #f8f9fa; }
+
+/* Receipt styles */
+.receipt-container { background: #ffffff; color: #000; padding: 24px; border: 1px solid #e9ecef; border-radius: 6px; }
+.receipt-header { border-bottom: 1px solid #e9ecef; margin-bottom: 16px; padding-bottom: 12px; }
+.receipt-footer { border-top: 1px solid #e9ecef; margin-top: 16px; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; }
+.receipt-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-weight: 600; letter-spacing: 1px; }
+
+/* Utilities */
+.input-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.input-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.input-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+/* Print handling: Only print the receipt area */
+@media print {
+  body * { visibility: hidden !important; }
+  #printArea, #printArea * { visibility: visible !important; }
+  #printArea { position: absolute; left: 0; top: 0; width: 100%; }
+  .no-print { display: none !important; }
+}
+
+/* Small tweaks */
+.nav-tabs .nav-link.active { font-weight: 600; }
+.form-text { color: var(--muted); }
+.badge-env { font-size: 0.8rem; }
+
+/* Sticky header shadow */
+.app-header.sticky { position: sticky; top: 0; z-index: 1030; box-shadow: 0 6px 14px -6px rgba(0,0,0,0.08); }
